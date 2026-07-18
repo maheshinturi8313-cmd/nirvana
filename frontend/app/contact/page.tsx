@@ -2,38 +2,75 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, CheckCircle2, AlertTriangle } from 'lucide-react';
 import Button from '@/components/Button';
+import { submitContactRequest } from '@/lib/api';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    interest: 'General Inquiry',
-    message: ''
+    service: 'General Inquiry',
+    location: '',
+    budget: '',
+    message: '',
+    company: '' // honeypot
   });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: '', email: '', phone: '', interest: 'General Inquiry', message: '' });
-    setTimeout(() => setSubmitted(false), 5000);
+    setSubmitting(true);
+    setSubmitted(false);
+    setErrorMsg(null);
+
+    try {
+      await submitContactRequest({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.service,
+        location: formData.location,
+        budget: formData.budget || undefined,
+        message: formData.message,
+        company: formData.company || undefined,
+      });
+
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: 'General Inquiry',
+        location: '',
+        budget: '',
+        message: '',
+        company: ''
+      });
+      setTimeout(() => setSubmitted(false), 7000);
+    } catch (err: any) {
+      setErrorMsg(err.message ?? 'Failed to submit request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const projectInterests = [
+  const servicesList = [
     "General Inquiry",
-    "Nirvana’s Nandanavam (Ongoing)",
-    "Nirvana’s Urban Elite (Commercial)",
-    "Nirvana’s Sirisurya Nivas",
-    "Nirvana’s Venkata Lakshmi Nilayam",
-    "Nirvana’s IMR Tulasi Vanam (Villas)",
+    "Residential Apartments",
+    "Independent Houses",
+    "Commercial Spaces",
+    "Duplex Homes",
+    "Construction Planning",
+    "Real Estate Development",
     "Joint Venture Development"
   ];
 
@@ -91,8 +128,8 @@ export const Contact: React.FC = () => {
                 <Mail size={22} className="text-gold shrink-0 mt-1" />
                 <div>
                   <h4 className="font-display text-[13px] font-semibold text-cream mb-1.5">Email Inbox</h4>
-                  <a href="mailto:nirvanabuildersdevelelopers@gmail.com" className="text-[13px] text-cream/55 font-light hover:text-gold transition-colors break-all">
-                    nirvanabuildersdevelelopers@gmail.com
+                  <a href="mailto:mahesh.inturi8313@gmail.com" className="text-[13px] text-cream/55 font-light hover:text-gold transition-colors break-all">
+                    mahesh.inturi8313@gmail.com
                   </a>
                 </div>
               </div>
@@ -132,6 +169,17 @@ export const Contact: React.FC = () => {
               </motion.div>
             )}
 
+            {errorMsg && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-red-500/10 border border-red-500/40 text-red-200 text-[13px] p-4 rounded-xl mb-8 flex items-center gap-3"
+              >
+                <AlertTriangle size={18} className="text-red-400 shrink-0" />
+                <span>{errorMsg}</span>
+              </motion.div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col">
@@ -150,27 +198,53 @@ export const Contact: React.FC = () => {
                   <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} required className={inputClass} />
                 </div>
                 <div className="flex flex-col">
-                  <label htmlFor="interest" className="text-[11px] uppercase tracking-wider text-cream/50 font-semibold mb-2">Project Interest</label>
-                  <select id="interest" name="interest" value={formData.interest} onChange={handleInputChange} className={inputClass}>
-                    {projectInterests.map((item, idx) => (
-                      <option key={idx} value={item}>{item}</option>
+                  <label htmlFor="service" className="text-[11px] uppercase tracking-wider text-cream/50 font-semibold mb-2">Service Required</label>
+                  <select id="service" name="service" value={formData.service} onChange={handleInputChange} className={inputClass}>
+                    {servicesList.map((item, idx) => (
+                      <option key={idx} value={item} className="bg-charcoal text-cream">{item}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="flex flex-col">
+                  <label htmlFor="location" className="text-[11px] uppercase tracking-wider text-cream/50 font-semibold mb-2">Project Location</label>
+                  <input type="text" id="location" name="location" value={formData.location} onChange={handleInputChange} required className={inputClass} placeholder="e.g. Hyderabad, Kukatpally" />
+                </div>
+                <div className="flex flex-col">
+                  <label htmlFor="budget" className="text-[11px] uppercase tracking-wider text-cream/50 font-semibold mb-2">Budget (Optional)</label>
+                  <input type="text" id="budget" name="budget" value={formData.budget} onChange={handleInputChange} className={inputClass} placeholder="e.g. ₹50 Lakhs / Joint Venture" />
+                </div>
+              </div>
+
               <div className="flex flex-col">
                 <label htmlFor="message" className="text-[11px] uppercase tracking-wider text-cream/50 font-semibold mb-2">Message</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} rows={6} required className={`${inputClass} resize-none`}></textarea>
+                <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} rows={6} required className={`${inputClass} resize-none`} placeholder="Describe your construction requirement..."></textarea>
+              </div>
+
+              {/* Honeypot field (hidden from users) */}
+              <div style={{ display: 'none' }} aria-hidden="true">
+                <label htmlFor="company">Company</label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  value={formData.company}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
               </div>
 
               <div className="pt-2">
-                <Button type="submit" variant="primary" icon={<Send size={14} />}>
-                  Send Consultation Request
+                <Button type="submit" variant="primary" icon={<Send size={14} />} disabled={submitting}>
+                  {submitting ? 'Sending Request...' : 'Send Consultation Request'}
                 </Button>
               </div>
             </form>
           </div>
+
         </div>
       </section>
 

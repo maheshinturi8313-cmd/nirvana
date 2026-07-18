@@ -26,7 +26,7 @@ export const Home: React.FC = () => {
 
   const stats = [
     { value: 16, suffix: '+', label: 'Projects Completed' },
-    { value: 2, suffix: '', label: 'Ongoing Projects' },
+    { value: 3, suffix: '', label: 'Ongoing Projects' },
     { value: 300000, suffix: '+ Sft', label: 'Built-up Area' },
     { value: 38, suffix: '+', label: 'Independent Houses' },
     { value: 10, suffix: '+ Yrs', label: 'Construction Excellence' },
@@ -133,12 +133,18 @@ export const Home: React.FC = () => {
                 transition={{ duration: 0.7, delay: i * 0.08, ease: 'easeOut' }}
                 className={bentoSpan[i] ?? 'lg:col-span-6'}
               >
-                <Link href={`/projects/${project.id}`} className="group relative block overflow-hidden rounded-[2rem] h-[360px] md:h-[420px]">
-                  <img
-                    src={project.mainImage}
-                    alt={project.name}
-                    className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
-                  />
+                <Link href={`/projects/${project.id}`} className="group relative block overflow-hidden rounded-[2rem] h-[360px] md:h-[420px] bg-sand/20 border border-gold/5 hover:border-gold/30 transition-all duration-500">
+                  {project.mainImage && (
+                    <img
+                      src={project.mainImage}
+                      alt={project.name}
+                      className={`w-full h-full transition-transform duration-[1.2s] ${
+                        project.id === 'fortune-leaf'
+                          ? 'object-contain bg-charcoal-pure'
+                          : 'group-hover:scale-110 object-cover'
+                      }`}
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-pure/90 via-charcoal-pure/25 to-transparent" />
                   <div className="absolute top-5 right-5">
                     <span className={`text-[10px] uppercase tracking-widest px-3.5 py-1.5 rounded-full font-semibold backdrop-blur-md ${
@@ -221,7 +227,6 @@ export const Home: React.FC = () => {
             {...fadeUp}
             className="relative rounded-[2.5rem] overflow-hidden bg-charcoal-dark text-cream px-8 sm:px-16 py-16 md:py-24 text-center flex flex-col items-center"
           >
-            <div className="absolute inset-0 opacity-[0.08] bg-[url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center" />
             <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-gold/10 blur-3xl pointer-events-none" />
             <div className="relative flex flex-col items-center">
               <span className="text-[11px] uppercase tracking-[0.28em] text-gold-light font-semibold font-display mb-5">Start Your Journey</span>

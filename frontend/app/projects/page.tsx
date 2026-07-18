@@ -102,26 +102,43 @@ export const Projects: React.FC = () => {
                     key={project.id}
                   >
                     <Link href={`/projects/${project.id}`} className="group block rounded-[1.5rem] overflow-hidden bg-charcoal-dark border border-gold/5 hover:shadow-luxury transition-all duration-500 h-full">
-                      <div className="h-64 overflow-hidden relative">
-                        <img
-                          src={project.mainImage}
-                          alt={project.name}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div className={`absolute top-4 right-4 text-[10px] uppercase tracking-widest px-3.5 py-1.5 rounded-full font-semibold backdrop-blur-md ${
-                          project.status === 'ongoing'
-                            ? 'bg-gold text-cream'
-                            : 'bg-charcoal-pure/55 text-cream border border-cream/20'
-                        }`}>
-                          {project.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+                      {project.mainImage && (
+                        <div className="h-64 overflow-hidden relative">
+                          <img
+                            src={project.mainImage}
+                            alt={project.name}
+                            className={`w-full h-full transition-transform duration-700 ${
+                              project.id === 'fortune-leaf'
+                                ? 'object-contain bg-charcoal-pure'
+                                : 'object-cover group-hover:scale-105'
+                            }`}
+                            loading="lazy"
+                          />
+                          <div className={`absolute top-4 right-4 text-[10px] uppercase tracking-widest px-3.5 py-1.5 rounded-full font-semibold backdrop-blur-md ${
+                            project.status === 'ongoing'
+                              ? 'bg-gold text-cream'
+                              : 'bg-charcoal-pure/55 text-cream border border-cream/20'
+                          }`}>
+                            {project.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+                          </div>
                         </div>
-                      </div>
+                      )}
 
                       <div className="p-7">
-                        <span className="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold font-display mb-2 block">
-                          {project.type}
-                        </span>
+                        <div className="flex justify-between items-center mb-2 gap-2">
+                          <span className="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold font-display">
+                            {project.type}
+                          </span>
+                          {!project.mainImage && (
+                            <span className={`text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full font-semibold ${
+                              project.status === 'ongoing'
+                                ? 'bg-gold text-cream'
+                                : 'bg-cream/10 text-cream/70 border border-cream/10'
+                            }`}>
+                              {project.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="font-serif text-xl text-cream group-hover:text-gold transition-colors mb-3 leading-tight">
                           {project.name}
                         </h3>

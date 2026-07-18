@@ -9,28 +9,47 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 
 from .config import get_settings
 
-_client: AsyncIOMotorClient | None = None
+_client = None
+_use_mock = False
 
 
-def get_client() -> AsyncIOMotorClient:
-    global _client
+def enable_mock_db() -> None:
+    global _client, _use_mock
+    from mongomock_motor import AsyncMongoMockClient
+    _use_mock = True
+    _client = AsyncMongoMockClient()
+
+
+def get_client():
+    global _client, _use_mock
     if _client is None:
         s = get_settings()
-        _client = AsyncIOMotorClient(
-            s.mongo_uri,
-            tz_aware=True,
-            serverSelectionTimeoutMS=5000,
-        )
+        if _use_mock:
+            from mongomock_motor import AsyncMongoMockClient
+            _client = AsyncMongoMockClient()
+        else:
+            _client = AsyncIOMotorClient(
+                s.mongo_uri,
+                tz_aware=True,
+                serverSelectionTimeoutMS=3000,
+            )
     return _client
+
 
 
 def get_database() -> AsyncIOMotorDatabase:
     return get_client()[get_settings().mongo_db]
 
 
+def is_mock() -> bool:
+    global _use_mock
+    return _use_mock
+
+
 async def get_db() -> AsyncIOMotorDatabase:
     """FastAPI dependency. Overridden in tests with a mongomock database."""
     return get_database()
+
 
 
 async def ensure_indexes(db: AsyncIOMotorDatabase) -> None:

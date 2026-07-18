@@ -27,7 +27,7 @@ async def db():
 
 @pytest.fixture
 async def seeded_db(db):
-    """`db` plus the 16 real plans loaded from data/plans.json."""
+    """`db` plus the 14 real plans loaded from data/plans.json."""
     from app.seed import seed_plans
 
     await seed_plans(db)

@@ -60,3 +60,165 @@ export async function createBooking(body: {
   if (!res.ok) throw new Error('booking_failed');
   return res.json();
 }
+
+export interface ReviewDTO {
+  review_id: string;
+  customer_name: string;
+  rating: number;
+  comment: string;
+  project?: string;
+  status: 'Pending' | 'Approved' | 'Rejected';
+  created_at: string;
+}
+
+export async function getPublicReviews(): Promise<ReviewDTO[]> {
+  const res = await fetch(`${API_BASE}/reviews/public`, {
+    next: { revalidate: 10 } // optional incremental cache revalidation
+  });
+  if (!res.ok) throw new Error('fetch_public_reviews_failed');
+  return res.json();
+}
+
+export async function submitReview(body: {
+  customer_name: string;
+  rating: number;
+  comment: string;
+  project?: string;
+}): Promise<ReviewDTO> {
+  const res = await fetch(`${API_BASE}/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error('submit_review_failed');
+  return res.json();
+}
+
+export async function getAdminReviews(
+  passcode: string,
+  status?: string
+): Promise<ReviewDTO[]> {
+  const url = new URL(`${API_BASE}/reviews`);
+  if (status) url.searchParams.append('status', status);
+  
+  const res = await fetch(url.toString(), {
+    headers: { 'X-Admin-Passcode': passcode },
+    cache: 'no-store'
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('fetch_admin_reviews_failed');
+  return res.json();
+}
+
+export async function updateReviewStatus(
+  reviewId: string,
+  status: 'Approved' | 'Rejected' | 'Pending',
+  passcode: string
+): Promise<ReviewDTO> {
+  const res = await fetch(`${API_BASE}/reviews/${encodeURIComponent(reviewId)}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Admin-Passcode': passcode
+    },
+    body: JSON.stringify({ status })
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('update_review_failed');
+  return res.json();
+}
+
+export interface ContactRequestDTO {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  location: string;
+  budget?: string;
+  message: string;
+  company?: string;
+}
+
+export async function submitContactRequest(body: ContactRequestDTO): Promise<{ success: boolean; message: string }> {
+  const res = await fetch(`${API_BASE}/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail?.message ?? 'Unable to send request.');
+  }
+  return data;
+}
+
+export interface ContactOut {
+  contact_id: string;
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  location: string;
+  budget?: string;
+  message: string;
+  status: 'New' | 'Contacted' | 'In Progress' | 'Closed';
+  ip_address?: string;
+  created_at: string;
+}
+
+export interface ContactStats {
+  total: number;
+  today: number;
+  weekly: number;
+  monthly: number;
+}
+
+export async function getAdminContacts(passcode: string): Promise<ContactOut[]> {
+  const res = await fetch(`${API_BASE}/contacts`, {
+    headers: { 'X-Admin-Passcode': passcode },
+    cache: 'no-store'
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('fetch_admin_contacts_failed');
+  return res.json();
+}
+
+export async function updateContactStatus(
+  contactId: string,
+  status: 'New' | 'Contacted' | 'In Progress' | 'Closed',
+  passcode: string
+): Promise<ContactOut> {
+  const res = await fetch(`${API_BASE}/contacts/${encodeURIComponent(contactId)}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Admin-Passcode': passcode
+    },
+    body: JSON.stringify({ status })
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('update_contact_failed');
+  return res.json();
+}
+
+export async function deleteContact(contactId: string, passcode: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/contacts/${encodeURIComponent(contactId)}`, {
+    method: 'DELETE',
+    headers: { 'X-Admin-Passcode': passcode }
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('delete_contact_failed');
+}
+
+export async function getContactStats(passcode: string): Promise<ContactStats> {
+  const res = await fetch(`${API_BASE}/contacts/stats`, {
+    headers: { 'X-Admin-Passcode': passcode },
+    cache: 'no-store'
+  });
+  if (res.status === 401) throw new Error('unauthorized');
+  if (!res.ok) throw new Error('fetch_contact_stats_failed');
+  return res.json();
+}
+
+
+

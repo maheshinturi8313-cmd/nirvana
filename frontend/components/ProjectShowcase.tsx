@@ -13,7 +13,8 @@ interface Film {
 // Vertical project films (YouTube Shorts) used as social proof / trust.
 const FILMS: Film[] = [
   { id: 'THej1IxiU1U', tag: 'Project Film', title: 'From the Ground Up' },
-  { id: 'FKS1nUyZhkI', tag: 'Project Film', title: 'Built to Last' },
+  { id: 'lFqRr3CeswM', tag: 'Project Film', title: 'Precision Engineering' },
+  { id: 'OPx4RPDxxnE', tag: 'Project Film', title: 'Building Excellence' },
 ];
 
 const fadeUp = {

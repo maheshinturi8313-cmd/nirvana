@@ -22,7 +22,7 @@ export const About: React.FC = () => {
   ];
 
   const milestones = [
-    { year: "2019", title: "Establishment & First Deliveries", desc: "Successfully delivered Nirvana’s Ayyappa Delight (housing our corporate head office), Green Petals, and Karanam Krest Residency in Hyderabad." },
+    { year: "2019", title: "Establishment & First Deliveries", desc: "Successfully delivered our initial residential developments in Hyderabad (including the location of our corporate head office)." },
     { year: "2023", title: "Expansion & Khammam Entry", desc: "Constructed Sri Sai Santhoshi Duplex and Royal Edge in KPHB. Expanded operations into Khammam with Nirvana’s Manohara apartments (14,375 Sft)." },
     { year: "2024", title: "Gated Communities & Mega Sft", desc: "Launched IMR Tulasi Vanam in Patancheru, a premium gated community comprising 38 luxury independent villas (60,000 Sft), alongside Venkata Lakshmi Nilayam." },
     { year: "2025", title: "Commercial Spaces & Modern Enclaves", desc: "Completed Sirisurya Nivas and Dwarakamai (16,200 Sft). Launched Nirvana’s Urban Elite, our flagship luxury commercial space." },

@@ -16,15 +16,21 @@ export const Gallery: React.FC = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const galleryItems: GalleryItem[] = [
-    { id: 1, url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80", title: "Nirvana Manohara Exterior Renders", category: "exterior" },
-    { id: 2, url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80", title: "Luxury Living Room Finishes", category: "interior" },
-    { id: 3, url: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80", title: "Venkata Lakshmi Nilayam Elevation", category: "exterior" },
-    { id: 4, url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80", title: "Modern Modular Kitchen Setup", category: "interior" },
-    { id: 5, url: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80", title: "Ongoing Concrete Casting Patancheru", category: "construction" },
-    { id: 6, url: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80", title: "IMR Tulasi Vanam Entrance Elevation", category: "exterior" },
-    { id: 7, url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80", title: "Duplex Staircase Craftsmanship", category: "interior" },
-    { id: 8, url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80", title: "Steel Reinforcements Check Nandanavam", category: "construction" },
-    { id: 9, url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80", title: "Urban Elite Glass Facade Render", category: "exterior" }
+    { id: 1, url: "/assets/nandanavam.png", title: "Nirvana's Nandanavam Exterior Elevation", category: "exterior" },
+    { id: 2, url: "/assets/eastside-living-1.png", title: "Nirvana's Eastside Living Exterior Elevation - View 1", category: "exterior" },
+    { id: 12, url: "/assets/eastside-living-2.png", title: "Nirvana's Eastside Living Exterior Elevation - View 2", category: "exterior" },
+    { id: 3, url: "/assets/sirisurya-nivas-1.png", title: "Nirvana's Sirisurya Nivas Exterior Elevation", category: "exterior" },
+    { id: 16, url: "/assets/sirisurya-nivas-2.png", title: "Nirvana's Sirisurya Nivas Construction Progress", category: "construction" },
+    { id: 4, url: "/assets/royal-edge-1.png", title: "Nirvana's Royal Edge Elevation", category: "exterior" },
+    { id: 10, url: "/assets/royal-edge-2.png", title: "Nirvana's Royal Edge Exterior Facade", category: "exterior" },
+    { id: 11, url: "/assets/royal-edge-3.png", title: "Nirvana's Royal Edge Entrance Elevation", category: "exterior" },
+    { id: 5, url: "/assets/sarana-paradise.jpg", title: "Nirvana's Fortune Park Site Progress - View 1", category: "construction" },
+    { id: 13, url: "/assets/sarana-paradise-1.jpg", title: "Nirvana's Fortune Park Site Progress - View 2", category: "construction" },
+    { id: 14, url: "/assets/sarana-paradise-2.png", title: "Nirvana's Fortune Park Site Progress - View 3", category: "construction" },
+    { id: 6, url: "/assets/urban-retreat-2.png", title: "Nirvana's Urban Retreat Elevation", category: "exterior" },
+    { id: 7, url: "/assets/urban-elite-1.png", title: "Nirvana's Urban Elite Elevation", category: "exterior" },
+    { id: 9, url: "/assets/imr-tulasi-2.png", title: "Nirvana's IMR Tulasi Vanam Gated Community Villas - View 1", category: "exterior" },
+    { id: 15, url: "/assets/imr-tulasi-1.png", title: "Nirvana's IMR Tulasi Vanam Luxury Villas - View 2", category: "exterior" }
   ];
 
   const filteredItems = galleryItems.filter((item) => {
@@ -93,34 +99,40 @@ export const Gallery: React.FC = () => {
       {/* Masonry Grid */}
       <section className="pb-24 md:pb-32">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredItems.map((item, index) => (
-              <div
-                key={item.id}
-                onClick={() => openLightbox(index)}
-                className="break-inside-avoid relative overflow-hidden group cursor-pointer rounded-[1.5rem]"
-              >
-                <img
-                  src={item.url}
-                  alt={item.title}
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-pure/80 via-charcoal-pure/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6">
-                  <div className="flex justify-end">
-                    <div className="w-9 h-9 rounded-full bg-cream/15 backdrop-blur border border-cream/30 flex items-center justify-center text-cream">
-                      <Maximize2 size={13} />
+          {filteredItems.length === 0 ? (
+            <div className="text-center py-20 bg-sand/30 border border-gold/5 rounded-[1.75rem]">
+              <span className="text-cream/40 text-sm font-light">No media items available at this time.</span>
+            </div>
+          ) : (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+              {filteredItems.map((item, index) => (
+                <div
+                  key={item.id}
+                  onClick={() => openLightbox(index)}
+                  className="break-inside-avoid relative overflow-hidden group cursor-pointer rounded-[1.5rem]"
+                >
+                  <img
+                    src={item.url}
+                    alt={item.title}
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-pure/80 via-charcoal-pure/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6">
+                    <div className="flex justify-end">
+                      <div className="w-9 h-9 rounded-full bg-cream/15 backdrop-blur border border-cream/30 flex items-center justify-center text-cream">
+                        <Maximize2 size={13} />
+                      </div>
+                    </div>
+                    <div>
+                      <span className="text-[9px] uppercase tracking-[0.2em] text-gold-light font-semibold mb-1 block">
+                        {item.category === 'interior' ? 'Interior Details' : item.category === 'exterior' ? 'Exterior Render' : 'Site Progress'}
+                      </span>
+                      <h3 className="font-serif text-cream text-lg leading-tight">{item.title}</h3>
                     </div>
                   </div>
-                  <div>
-                    <span className="text-[9px] uppercase tracking-[0.2em] text-gold-light font-semibold mb-1 block">
-                      {item.category === 'interior' ? 'Interior Details' : item.category === 'exterior' ? 'Exterior Render' : 'Site Progress'}
-                    </span>
-                    <h3 className="font-serif text-cream text-lg leading-tight">{item.title}</h3>
-                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 
 Marketing website and site-visit booking platform for **Nirvana Builders & Developers**, a luxury real-estate builder and construction company in Hyderabad, India.
 
-The site showcases the company's 16 projects (apartments, independent villas, and commercial spaces) and lets prospective buyers **book a site visit** online — with availability and bookings backed by a real API.
+The site showcases the company's 14 projects (apartments, independent villas, and commercial spaces) and lets prospective buyers **book a site visit** online — with availability and bookings backed by a real API.
 
 ```
 Nirvana/
@@ -45,7 +45,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 cp .env.example .env          # set MONGO_URI (+ SMTP for real emails) — never commit .env
-python -m app.seed            # load the 16 projects into MongoDB
+python -m app.seed            # load the 14 projects into MongoDB
 uvicorn app.main:app --reload --port 8000
 ```
 

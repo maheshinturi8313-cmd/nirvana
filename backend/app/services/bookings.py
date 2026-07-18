@@ -45,7 +45,7 @@ async def available_slots(
     ref = reference_ist or slots_engine.now_ist()
     grid = slots_engine.generate_slots(ref)
 
-    now_utc = datetime.now(UTC)
+    now_utc = ref.astimezone(UTC)
     booked: set[datetime] = set()
     cursor = db.bookings.find(
         {"plan_id": plan_id, "slot_start": {"$gte": now_utc}},

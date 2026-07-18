@@ -20,6 +20,7 @@ class PlanOut(BaseModel):
     id: str
     name: str
     location: str
+    locationLink: str | None = None
     area: str
     type: str
     category: str
@@ -82,3 +83,76 @@ class ErrorDetail(BaseModel):
 
 class ErrorOut(BaseModel):
     detail: ErrorDetail
+
+
+class ReviewCreate(BaseModel):
+    customer_name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
+    ]
+    rating: int = Field(ge=1, le=5)
+    comment: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
+    ]
+    project: str | None = None
+
+
+class ReviewOut(BaseModel):
+    review_id: str
+    customer_name: str
+    rating: int
+    comment: str
+    project: str | None = None
+    status: str
+    created_at: str
+
+
+class ReviewStatusUpdate(BaseModel):
+    status: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20)
+    ]
+
+
+class ContactCreate(BaseModel):
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)
+    ]
+    email: EmailStr
+    phone: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=5, max_length=30)
+    ]
+    service: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+    location: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)
+    ]
+    budget: Annotated[
+        str | None, StringConstraints(strip_whitespace=True, max_length=100)
+    ] = None
+    message: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)
+    ]
+    company: str | None = None  # honeypot field for spam prevention
+
+
+class ContactOut(BaseModel):
+    contact_id: str
+    name: str
+    email: str
+    phone: str
+    service: str
+    location: str
+    budget: str | None = None
+    message: str
+    status: str
+    ip_address: str | None = None
+    created_at: str
+
+
+class ContactStatusUpdate(BaseModel):
+    status: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=30)
+    ]
+
+
+

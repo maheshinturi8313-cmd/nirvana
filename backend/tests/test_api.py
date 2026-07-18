@@ -43,10 +43,15 @@ def client(monkeypatch):
 
 
 def test_list_plans(client):
+    import json
+    from pathlib import Path
     r = client.get("/plans")
     assert r.status_code == 200
     plans = r.json()["plans"]
-    assert len(plans) == 16
+    plans_file = Path(__file__).resolve().parent.parent / "data" / "plans.json"
+    with open(plans_file, encoding="utf-8") as f:
+        expected_len = len(json.load(f))
+    assert len(plans) == expected_len
     assert "mainImage" in plans[0] and "id" in plans[0]
 
 

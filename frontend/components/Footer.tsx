@@ -1,14 +1,21 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const Footer: React.FC = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Thank you for subscribing to our luxury newsletter portfolio updates.');
+    setSubscribed(true);
+    setEmail('');
+    setTimeout(() => setSubscribed(false), 6000);
   };
+
 
   const quickLinks = [
     { label: 'Home', href: '/' },
@@ -102,21 +109,34 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-6 lg:pl-10">
             <span className="font-serif text-xl text-cream block mb-2">Stay in the loop</span>
             <p className="text-xs text-cream/55 mb-5 max-w-sm">Receive portfolio updates, launch invites, and project brochures.</p>
-            <form onSubmit={handleSubscribe} className="relative flex max-w-md">
-              <input
-                type="email"
-                placeholder="Your email address"
-                required
-                className="w-full bg-charcoal-light/40 border border-cream/15 text-sm px-5 py-3.5 rounded-full focus:outline-none focus:border-gold text-cream placeholder:text-cream/40"
-              />
-              <button
-                type="submit"
-                className="absolute right-1.5 top-1.5 bottom-1.5 aspect-square bg-gold text-cream rounded-full flex items-center justify-center hover:bg-gold-light transition-colors duration-300"
-                aria-label="Subscribe"
+            {subscribed ? (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-gold/25 bg-gold/10 text-gold-light text-sm"
               >
-                <ArrowRight size={16} />
-              </button>
-            </form>
+                <CheckCircle2 size={16} className="text-gold" />
+                <span>Thank you! You have subscribed to our portfolio updates.</span>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="relative flex max-w-md">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full bg-charcoal-light/40 border border-cream/15 text-sm px-5 py-3.5 rounded-full focus:outline-none focus:border-gold text-cream placeholder:text-cream/40"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 aspect-square bg-gold text-cream rounded-full flex items-center justify-center hover:bg-gold-light transition-colors duration-300"
+                  aria-label="Subscribe"
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </form>
+            )}
           </div>
         </div>
 
@@ -160,8 +180,8 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-gold shrink-0" />
-                <a href="mailto:nirvanabuildersdevelelopers@gmail.com" className="text-cream/60 hover:text-gold-light transition-colors truncate">
-                  nirvanabuildersdevelelopers@gmail.com
+                <a href="mailto:mahesh.inturi8313@gmail.com" className="text-cream/60 hover:text-gold-light transition-colors truncate">
+                  mahesh.inturi8313@gmail.com
                 </a>
               </li>
             </ul>

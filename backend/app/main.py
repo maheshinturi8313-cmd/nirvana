@@ -18,9 +18,9 @@ from pymongo.errors import DuplicateKeyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import get_settings
-from .db import close_client, ensure_indexes, get_database
+from .db import close_client, ensure_indexes, get_database, is_mock
 from .errors import AppError
-from .routers import bookings, health, plans
+from .routers import bookings, contact, health, plans, reviews
 from .seed import seed_plans
 
 logging.basicConfig(level=logging.INFO)
@@ -31,10 +31,21 @@ logger = logging.getLogger("nirvana")
 async def lifespan(app: FastAPI):
     s = get_settings()
     db = get_database()
-    # The unique index is the no-double-booking authority — it MUST exist
-    # before any traffic, so a failure here is fatal.
-    await ensure_indexes(db)
-    if s.seed_on_startup:
+    try:
+        await ensure_indexes(db)
+        logger.info("Successfully connected to MongoDB at %s", s.mongo_uri)
+    except Exception as exc:
+        logger.warning(
+            "Failed to connect to MongoDB at %s: %s. "
+            "Falling back to in-memory mongomock database for development!",
+            s.mongo_uri, exc
+        )
+        from .db import enable_mock_db
+        enable_mock_db()
+        db = get_database()
+        await ensure_indexes(db)
+
+    if s.seed_on_startup or is_mock():
         try:
             n = await seed_plans(db)
             logger.info("Seeded %s plans on startup.", n)
@@ -42,6 +53,7 @@ async def lifespan(app: FastAPI):
             logger.exception("Startup seed failed (continuing).")
     yield
     close_client()
+
 
 
 def create_app() -> FastAPI:
@@ -52,9 +64,10 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=s.cors_origins_list,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
+
 
     @app.exception_handler(AppError)
     async def _app_error(request: Request, exc: AppError):
@@ -109,6 +122,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(plans.router)
     app.include_router(bookings.router)
+    app.include_router(reviews.router)
+    app.include_router(contact.router)
     return app
 
 

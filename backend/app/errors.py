@@ -46,3 +46,30 @@ class SlotTaken(AppError):
     code = "SLOT_TAKEN"
     status = 409
     message = "That time was just booked. Please choose another."
+
+
+class ReviewNotFound(AppError):
+    code = "REVIEW_NOT_FOUND"
+    status = 404
+    message = "Review not found."
+
+
+class UnauthorizedAdmin(AppError):
+    code = "UNAUTHORIZED_ADMIN"
+    status = 401
+    message = "Invalid admin passcode."
+
+
+class RateLimitExceeded(AppError):
+    code = "RATE_LIMIT_EXCEEDED"
+    status = 429
+    message = "Too many contact requests from this IP. Please try again in a minute."
+
+
+class DatabaseError(AppError):
+    code = "DATABASE_ERROR"
+    status = 500
+    message = "Unable to save request to database."
+
+
+

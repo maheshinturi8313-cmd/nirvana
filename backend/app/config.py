@@ -48,6 +48,8 @@ class Settings(BaseSettings):
     smtp_use_tls: bool = True       # True => STARTTLS on smtp_port
     email_from: str = "Nirvana Bookings <no-reply@nirvana.local>"
     admin_email: str = ""           # company inbox that receives notifications
+    admin_passcode: str = "NirvanaAdmin2026"
+
 
     # ---- Uvicorn bind ----
     api_host: str = "0.0.0.0"

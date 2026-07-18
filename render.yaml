@@ -39,6 +39,6 @@ services:
       - key: SMTP_USE_TLS
         value: "true"
       - key: EMAIL_FROM
-        value: Nirvana Bookings <inturilakshmipoojitha@gmail.com>
+        value: Nirvana Bookings <mahesh.inturi8313@gmail.com>
       - key: ADMIN_EMAIL        # inbox that receives booking notifications
         sync: false
