@@ -1,0 +1,18 @@
+Loaded 15 projects from projects.ts
+Loaded 21 projects from RKMD.ts (first 15 are checked)
+
+--- Project: fortune-leaf ---
+Key 'mainImage' differs:
+  projects.ts: /assets/fortune-leaf-1.jpg
+  RKMD.ts:     
+Key 'images' differs:
+  projects.ts: ['/assets/fortune-leaf-1.jpg', '/assets/fortune-leaf-2.jpg']
+  RKMD.ts:     []
+Key 'specs' differs:
+  projects.ts: ['Total Area', '1,60,000 Sft', 'Total Flats', '88 Luxury Flats', 'Total 3 BHK', '77 Units', 'Total East 3 BHK', '33 Units', 'Total West 3 BHK', '44 Units', 'Total 2 BHK', '11 Units', 'Total East 2 BHK', '11 Units', 'Sft Cost', '₹4,500 onwards', '2 BHK Cost', '₹51 Lakhs onwards', '3 BHK Cost', '₹75 Lakhs onwards', 'Unit Type', '2 & 3 BHK Premium Apartments']
+  RKMD.ts:     []
+
+--- Project: manohara ---
+Key 'images' differs:
+  projects.ts: ['/assets/manohara-1.png', '/assets/manohara-3.png']
+  RKMD.ts:     ['/assets/manohara-1.png', '/assets/manohara-2.png', '/assets/manohara-3.png']

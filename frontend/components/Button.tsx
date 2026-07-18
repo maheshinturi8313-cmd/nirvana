@@ -12,6 +12,7 @@ interface ButtonProps {
   className?: string;
   type?: 'button' | 'submit' | 'reset';
   icon?: React.ReactNode;
+  disabled?: boolean;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -21,7 +22,8 @@ export const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   className = '',
   type = 'button',
-  icon
+  icon,
+  disabled = false
 }) => {
   const baseStyles =
     "relative inline-flex items-center justify-center gap-2 font-display font-medium tracking-wide text-[13px] px-7 py-3.5 rounded-full transition-all duration-300";
@@ -57,11 +59,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <motion.button
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={disabled ? undefined : { y: -2 }}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
       type={type}
       onClick={onClick}
-      className={`${baseStyles} ${variants[variant]} ${className} group`}
+      disabled={disabled}
+      className={`${baseStyles} ${variants[variant]} ${disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''} ${className} group`}
     >
       {content}
     </motion.button>

@@ -32,6 +32,7 @@ export const projectsData: Project[] = [
     mainImage: "/assets/manohara-1.png",
     images: [
       "/assets/manohara-1.png",
+      "/assets/manohara-2.png",
       "/assets/manohara-3.png"
     ],
     description: "Nirvana’s Manohara stands as a beacon of luxurious residential design in Khammam's premium Srinagar Colony. Engineered with architectural precision, the structure offers spacious ventilated spaces, supreme build materials, and state-of-the-art safety mechanisms.",
